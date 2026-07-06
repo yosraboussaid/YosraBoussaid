@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yosra Boussaid — QA Automation Engineer</title>
+<meta name="description" content="QA Automation Engineer & Software Developer — portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0e0c;
+    --bg-alt: #10140f;
+    --panel: #141914;
+    --line: #232b22;
+    --text: #e8ece6;
+    --muted: #8a9388;
+    --muted-dim: #5c645a;
+    --pass: #4cd787;
+    --pass-dim: #2c5c3f;
+    --amber: #e8a23d;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--pass-dim); color: var(--text); }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Background texture ---------- */
+  .grid-bg{
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(76,215,135,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(76,215,135,0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(11,14,12,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 16px 24px;
+  }
+  .logo{
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .logo span{ color: var(--pass); }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    list-style:none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .nav-links a{ text-decoration:none; transition: color .2s; }
+  .nav-links a:hover{ color: var(--pass); }
+  .nav-links a::before{ content: "./ "; color: var(--muted-dim); }
+
+  /* ---------- Hero / terminal ---------- */
+  header.hero{
+    position: relative;
+    z-index: 1;
+    padding: 90px 0 60px;
+  }
+
+  .terminal{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #0f130f;
+    border-bottom: 1px solid var(--line);
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; background:#3a423a; }
+  .terminal-bar span.label{
+    margin-left: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-dim);
+  }
+  .terminal-body{
+    padding: 28px 28px 32px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+  .terminal-body .line{ color: var(--muted); margin-bottom: 6px; }
+  .terminal-body .prompt{ color: var(--pass); }
+  .terminal-body .type-target{ color: var(--text); }
+  .cursor{
+    display:inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--pass);
+    vertical-align: text-bottom;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-name{
+    font-family: var(--font-mono);
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700;
+    margin-top: 22px;
+    letter-spacing: -0.01em;
+  }
+  .hero-role{
+    color: var(--muted);
+    font-size: clamp(16px, 2vw, 19px);
+    margin-top: 10px;
+    max-width: 640px;
+  }
+  .hero-role strong{ color: var(--text); font-weight: 500; }
+
+  .status-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .status-chip{
+    display:flex;
+    align-items:center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg-alt);
+  }
+  .status-chip .tick{ color: var(--pass); }
+
+  .hero-links{
+    display:flex;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 11px 20px;
+    border-radius: 6px;
+    text-decoration:none;
+    border: 1px solid var(--line);
+    transition: all .2s ease;
+  }
+  .btn-primary{
+    background: var(--pass);
+    color: #06170e;
+    border-color: var(--pass);
+    font-weight: 600;
+  }
+  .btn-primary:hover{ background: #63e39a; }
+  .btn-ghost{ color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--pass); color: var(--pass); }
+
+  /* ---------- Section shell ---------- */
+  section{
+    position: relative;
+    z-index: 1;
+    padding: 70px 0;
+    border-top: 1px solid var(--line);
+  }
+  .section-head{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .section-index{
+    font-family: var(--font-mono);
+    color: var(--muted-dim);
+    font-size: 13px;
+  }
+  .section-title{
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .section-sub{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-dim);
+    margin-left: auto;
+  }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+  }
+  .about-text p{ color: var(--muted); margin-bottom: 16px; }
+  .about-text .placeholder{ color: var(--amber); }
+  .fact-list{
+    display:flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .fact{
+    display:flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .fact span:first-child{ color: var(--muted-dim); }
+
+  /* ---------- Skills ---------- */
+  .suite{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .suite-head{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    padding: 14px 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--line);
+  }
+  .suite-head .tick{ color: var(--pass); }
+  .suite-head .count{ margin-left: auto; color: var(--muted-dim); }
+  .suite-body{
+    padding: 16px 18px 18px;
+    display:flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--muted);
+    background: var(--bg-alt);
+  }
+
+  /* ---------- Experience timeline ---------- */
+  .job{
+    display:grid;
+    grid-template-columns: 150px 1px 1fr;
+    gap: 24px;
+    padding-bottom: 40px;
+    position: relative;
+  }
+  .job:last-child{ padding-bottom: 0; }
+  .job-date{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-dim);
+    padding-top: 2px;
+  }
+  .job-rail{
+    background: var(--line);
+    position: relative;
+  }
+  .job-rail::before{
+    content:"";
+    position:absolute;
+    top: 4px; left: 50%;
+    transform: translateX(-50%);
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--pass);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .job-role{
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .job-company{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--pass);
+    margin-bottom: 10px;
+  }
+  .job-company .loc{ color: var(--muted-dim); }
+  .job ul{ padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .job li{ margin-bottom: 6px; }
+
+  /* ---------- Projects ---------- */
+  .project-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 22px;
+    display:flex;
+    flex-direction: column;
+    min-height: 190px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{ border-color: var(--pass-dim); transform: translateY(-2px); }
+  .card-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    margin-bottom: 12px;
+  }
+  .card-title{ font-weight: 600; font-size: 15.5px; }
+  .card-status{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--pass);
+    border: 1px solid var(--pass-dim);
+    padding: 3px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+  .card p{ color: var(--muted); font-size: 13.5px; flex-grow: 1; }
+  .card-tags{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .card-tags .tag{ font-size: 10.5px; padding: 4px 8px; }
+  .card-link{
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-dim);
+    text-decoration: none;
+    display:inline-flex;
+    align-items:center;
+    gap: 6px;
+  }
+  .card-link:hover{ color: var(--pass); }
+
+  /* ---------- Certifications ---------- */
+  .cert-list{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .cert{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    font-size: 13.5px;
+  }
+  .cert .tick{ color: var(--pass); font-family: var(--font-mono); }
+  .cert .cert-name{ color: var(--text); }
+  .cert .cert-org{ color: var(--muted-dim); font-size: 12px; display:block; }
+
+  /* ---------- Contact / footer ---------- */
+  footer{
+    padding: 70px 0 50px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  footer .section-title{ margin-bottom: 14px; }
+  footer p{ color: var(--muted); max-width: 480px; margin: 0 auto 28px; }
+  .contact-row{
+    display:flex;
+    justify-content:center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footnote{
+    margin-top: 60px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-dim);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px){
+    .about-grid{ grid-template-columns: 1fr; }
+    .project-grid{ grid-template-columns: 1fr; }
+    .cert-list{ grid-template-columns: 1fr; }
+    .job{ grid-template-columns: 90px 1px 1fr; }
+    .nav-links{ display:none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{ animation: none; }
+    html{ scroll-behavior: auto; }
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--pass);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">yosra<span>@</span>portfolio</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#certifications">certs</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <span class="label">yosra@portfolio — run_tests.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="line"><span class="prompt">$</span> ./run_tests.sh --suite career</div>
+        <div class="line">Collecting 4 test suites... done.</div>
+        <div class="line">Suite [experience]      <span style="color:var(--pass)">PASSED</span> — 4+ years</div>
+        <div class="line">Suite [certifications]  <span style="color:var(--pass)">PASSED</span> — ISTQB · PCAP · CSP</div>
+        <div class="line">Suite [industries]      <span style="color:var(--pass)">PASSED</span> — automotive, telecom, AI</div>
+        <div class="line"><span class="type-target" id="typed"></span><span class="cursor"></span></div>
+      </div>
+    </div>
+
+    <h1 class="hero-name">Yosra Boussaid</h1>
+    <p class="hero-role">
+      <strong>QA Automation Engineer</strong> &amp; Software Developer building reliable test
+      frameworks and CI/CD pipelines across automotive, telecom, and AI systems.
+      MERN stack bootcamp graduate (2023) — <span style="color:var(--amber)">[FILL: one line on what you want to build next]</span>.
+    </p>
+
+    <div class="status-row">
+      <span class="status-chip"><span class="tick">✓</span> ISTQB CTFL</span>
+      <span class="status-chip"><span class="tick">✓</span> PCAP — Python Institute</span>
+      <span class="status-chip"><span class="tick">✓</span> CSP — Scrum.org</span>
+      <span class="status-chip"><span class="tick">✓</span> MERN Bootcamp, 2023</span>
+    </div>
+
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:yosraboussaid22@icloud.com">Get in touch</a>
+      <a class="btn btn-ghost" href="[FILL: link to resume PDF]">Download résumé</a>
+      <a class="btn btn-ghost" href="[FILL: your GitHub URL]">GitHub</a>
+      <a class="btn btn-ghost" href="[FILL: your LinkedIn URL]">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">01</span>
+      <span class="section-title">about</span>
+      <span class="section-sub">Monastir, Tunisia</span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a QA Automation Engineer with over four years of experience designing test
+          frameworks and integrating them into CI/CD pipelines across the automotive, telecom,
+          and AI industries. I currently serve as the primary technical contact for German
+          clients, which keeps delivery quality and communication close to the same standard.
+        </p>
+        <p>
+          In 2023 I completed a <strong>MERN stack bootcamp</strong>, extending my background
+          from test automation into full-stack development — <span class="placeholder">[FILL: add
+          one or two sentences on why you took the bootcamp and what you've built with it since,
+          e.g. a personal project, a feature you shipped, or a stack you now prefer]</span>.
+        </p>
+        <p class="placeholder">
+          [FILL: 1-2 sentences about what kind of role or project you're looking for next —
+          this is the line recruiters read to decide if they should reach out.]
+        </p>
+      </div>
+      <div class="fact-list">
+        <div class="fact"><span>Location</span><span>Monastir, Tunisia</span></div>
+        <div class="fact"><span>Focus</span><span>QA Automation · Full-Stack</span></div>
+        <div class="fact"><span>Languages</span><span>Arabic, French, English</span></div>
+        <div class="fact"><span>Email</span><span>yosraboussaid22@icloud.com</span></div>
+        <div class="fact"><span>Phone</span><span>+216 98 188 9[FILL]</span></div>
+        <div class="fact"><span>Open to</span><span class="placeholder">[FILL: e.g. full-time, remote]</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">02</span>
+      <span class="section-title">skills</span>
+      <span class="section-sub">4 suites · all passing</span>
+    </div>
+
+    <div class="suite">
+      <div class="suite-head"><span class="tick">✓</span> languages_and_web <span class="count">7 items</span></div>
+      <div class="suite-body">
+        <span class="tag">Python</span><span class="tag">C++</span><span class="tag">C#</span>
+        <span class="tag">JavaScript</span><span class="tag">Node.js</span>
+        <span class="tag">Express</span><span class="tag">MongoDB</span>
+        <span class="tag">React</span>
+      </div>
+    </div>
+
+    <div class="suite">
+      <div class="suite-head"><span class="tick">✓</span> test_automation_and_qa <span class="count">6 items</span></div>
+      <div class="suite-body">
+        <span class="tag">Robot Framework</span><span class="tag">Selenium</span>
+        <span class="tag">UI Testing</span><span class="tag">API Testing</span>
+        <span class="tag">Test Frameworks</span><span class="tag">ISTQB CTFL</span>
+      </div>
+    </div>
+
+    <div class="suite">
+      <div class="suite-head"><span class="tick">✓</span> devops_and_tools <span class="count">6 items</span></div>
+      <div class="suite-body">
+        <span class="tag">Docker</span><span class="tag">Jenkins</span>
+        <span class="tag">CI/CD Pipelines</span><span class="tag">Git</span>
+        <span class="tag">Jira</span><span class="tag">Wireshark</span>
+      </div>
+    </div>
+
+    <div class="suite">
+      <div class="suite-head"><span class="tick">✓</span> automotive_and_ai <span class="count">9 items</span></div>
+      <div class="suite-body">
+        <span class="tag">CAN</span><span class="tag">LIN</span><span class="tag">FlexRay</span>
+        <span class="tag">Ethernet</span><span class="tag">ECU Validation</span>
+        <span class="tag">Machine Learning</span><span class="tag">OpenCV</span>
+        <span class="tag">NLP</span><span class="tag">Graph Neural Networks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">03</span>
+      <span class="section-title">experience</span>
+      <span class="section-sub">6 roles</span>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Feb 2026 — Present</div>
+      <div class="job-rail"></div>
+      <div>
+        <div class="job-role">Automation Engineer</div>
+        <div class="job-company">Sagemcom <span class="loc">· Sousse, Tunisia</span></div>
+        <ul>
+          <li>Design and execution of automated UI and API tests for telecom products</li>
+          <li>Integration of automated test suites into CI/CD pipelines using Jenkins</li>
+          <li>Bug tracking, anomaly analysis, and quality reporting to product and development teams</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Nov 2024 — Jan 2026</div>
+      <div class="job-rail"></div>
+      <div>
+        <div class="job-role">Software Engineer / Test Automation</div>
+        <div class="job-company">KPIT Technologies Ltd <span class="loc">· Sfax, Tunisia</span></div>
+        <ul>
+          <li>Developed and maintained automated test frameworks for automotive embedded software</li>
+          <li>Improved overall test efficiency by 80% by introducing new framework capabilities</li>
+          <li>Managed Docker environments for reproducible, consistent deployments</li>
+          <li>Led technical workshops and knowledge-sharing sessions for cross-functional teams</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Feb 2024 — Nov 2024</div>
+      <div class="job-rail"></div>
+      <div>
+        <div class="job-role">Software Engineer</div>
+        <div class="job-company">Primatec Engineering <span class="loc">· Sfax, Tunisia</span></div>
+        <ul>
+          <li>Built a Python-based unit test generator for C++ projects, achieving 100% code coverage</li>
+          <li>Automated test execution cycles to improve delivery speed and software reliability</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Dec 2021 — Jan 2024</div>
+      <div class="job-rail"></div>
+      <div>
+        <div class="job-role">Software Engineer</div>
+        <div class="job-company">Primatec Engineering <span class="loc">· Sfax, Tunisia</span></div>
+        <ul>
+          <li>Developed a Python diagnostic module to streamline ECU validation processes</li>
+          <li>Authored technical documentation and integrated Robot Framework into CI/CD workflows</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Feb 2021 — Aug 2021</div>
+      <div class="job-rail"></div>
+      <div>
+        <div class="job-role">Artificial Intelligence Researcher</div>
+        <div class="job-company">We-Settle <span class="loc">· Tunis, Tunisia</span></div>
+        <ul>
+          <li>Designed an end-to-end invoice data extraction system using NLP, OCR, and Graph Neural Networks</li>
+          <li>Prepared training datasets and fine-tuned models to maximize accuracy and robustness</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-date">Dec 2019 — May 2020</div>
+      <div class="job-rail"></div>
+      <div>
+        <div class="job-role">Software Engineering Intern</div>
+        <div class="job-company">Think-IT <span class="loc">· Tunisia</span></div>
+        <ul>
+          <li>Developed interactive analytics dashboards using Dash</li>
+          <li>Performed data cleaning, preprocessing, and aggregation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">04</span>
+      <span class="section-title">projects</span>
+      <span class="section-sub">[FILL: replace with your real repos]</span>
+    </div>
+
+    <div class="project-grid">
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">[FILL: MERN project name]</span>
+          <span class="card-status">passing</span>
+        </div>
+        <p>[FILL: 1-2 sentence description — what it does, and one technical detail worth knowing, e.g. auth flow, data model, or deployment setup]</p>
+        <div class="card-tags">
+          <span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Node.js</span>
+        </div>
+        <a class="card-link" href="[FILL: repo or live link]">→ view repository</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">[FILL: test automation framework]</span>
+          <span class="card-status">passing</span>
+        </div>
+        <p>[FILL: e.g. a personal Robot Framework / Selenium project — what it tests, and the CI setup around it]</p>
+        <div class="card-tags">
+          <span class="tag">Robot Framework</span><span class="tag">Jenkins</span><span class="tag">Docker</span>
+        </div>
+        <a class="card-link" href="[FILL: repo or live link]">→ view repository</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">[FILL: Python unit-test generator]</span>
+          <span class="card-status">passing</span>
+        </div>
+        <p>[FILL: consider adapting the C++ unit test generator from Primatec into a public/portfolio-safe version, if you're able to]</p>
+        <div class="card-tags">
+          <span class="tag">Python</span><span class="tag">C++</span><span class="tag">pytest</span>
+        </div>
+        <a class="card-link" href="[FILL: repo or live link]">→ view repository</a>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span class="card-title">[FILL: AI/NLP side project]</span>
+          <span class="card-status">passing</span>
+        </div>
+        <p>[FILL: e.g. a smaller version of the invoice-extraction / OCR / NLP work you can talk about publicly]</p>
+        <div class="card-tags">
+          <span class="tag">NLP</span><span class="tag">OCR</span><span class="tag">Python</span>
+        </div>
+        <a class="card-link" href="[FILL: repo or live link]">→ view repository</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-index">05</span>
+      <span class="section-title">certifications</span>
+      <span class="section-sub">4 completed</span>
+    </div>
+
+    <div class="cert-list">
+      <div class="cert">
+        <span class="tick">✓</span>
+        <div><span class="cert-name">Certified Tester Foundation Level (CTFL)</span><span class="cert-org">ISTQB</span></div>
+      </div>
+      <div class="cert">
+        <span class="tick">✓</span>
+        <div><span class="cert-name">Certified Associate Python Programmer (PCAP)</span><span class="cert-org">Python Institute</span></div>
+      </div>
+      <div class="cert">
+        <span class="tick">✓</span>
+        <div><span class="cert-name">Certified Scrum Professional (CSP)</span><span class="cert-org">Scrum.org</span></div>
+      </div>
+      <div class="cert">
+        <span class="tick">✓</span>
+        <div><span class="cert-name">Introduction to Programming using Python</span><span class="cert-org">Microsoft</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-title" style="justify-content:center; display:flex;">let's talk</div>
+    <p>Open to QA automation, test infrastructure, and full-stack opportunities. Reach out directly or connect below.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:yosraboussaid22@icloud.com">yosraboussaid22@icloud.com</a>
+      <a class="btn btn-ghost" href="[FILL: GitHub URL]">GitHub</a>
+      <a class="btn btn-ghost" href="[FILL: LinkedIn URL]">LinkedIn</a>
+    </div>
+    <div class="footnote">Monastir, Tunisia — build passing on all branches</div>
+  </div>
+</footer>
+
+<script>
+  const phrases = [
+    "Suite [readiness]        RUNNING  — waiting on your next opportunity",
+    "1 assertion pending: recruiter.contact() not yet called",
+  ];
+  const el = document.getElementById('typed');
+  let phraseIndex = 0, charIndex = 0, deleting = false;
+
+  function tick(){
+    const current = phrases[phraseIndex];
+    if(!deleting){
+      el.textContent = current.slice(0, charIndex + 1);
+      charIndex++;
+      if(charIndex === current.length){
+        deleting = true;
+        setTimeout(tick, 1800);
+        return;
+      }
+    } else {
+      el.textContent = current.slice(0, charIndex - 1);
+      charIndex--;
+      if(charIndex === 0){
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+      }
+    }
+    setTimeout(tick, deleting ? 25 : 35);
+  }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    tick();
+  } else {
+    el.textContent = phrases[0];
+  }
+</script>
+
+</body>
+</html>
